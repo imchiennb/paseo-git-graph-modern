@@ -1,5 +1,5 @@
 {
-  "name": "paseo-git-graph",
+  "name": "paseo-git-graph-modern",
   "version": "0.1.0",
   "private": true,
   "description": "Git Graph for Paseo: a colored commit graph with branch, tag and stash actions, side-by-side diffs, a staging area, and AI explanations and commit messages.",

@@ -6,17 +6,17 @@ function GitGraphItem({ currentScreen, openScreen }: PluginSidebarItemProps) {
   return (
     <SidebarRow
       icon="GitGraph"
-      active={currentScreen?.screenId === "git-graph"}
-      onPress={() => openScreen({ screenId: "git-graph" })}
+      active={currentScreen?.screenId === "git-graph-modern"}
+      onPress={() => openScreen({ screenId: "git-graph-modern" })}
     />
   );
 }
 
 export default function contribute(client: PluginClientContext) {
-  client.addScreen({ id: "git-graph", title: "Git Graph", Component: GitGraphScreen });
-  client.addSidebarHeaderItem({ id: "git-graph", title: "Git Graph", Component: GitGraphItem });
+  client.addScreen({ id: "git-graph-modern", title: "Git Graph", Component: GitGraphScreen });
+  client.addSidebarHeaderItem({ id: "git-graph-modern", title: "Git Graph", Component: GitGraphItem });
   client.addWorkspacePanel({
-    id: "git-graph",
+    id: "git-graph-modern",
     title: "Git Graph",
     icon: "GitGraph",
     Component: GitGraphPanel,
@@ -28,7 +28,7 @@ export default function contribute(client: PluginClientContext) {
     keywords: ["git", "log", "graph", "history", "commits", "branches"],
     context: "workspace",
     onSelect({ openPanel }) {
-      openPanel("git-graph");
+      openPanel("git-graph-modern");
     },
   });
   client.addCommandCenterItem({
@@ -38,7 +38,7 @@ export default function contribute(client: PluginClientContext) {
     keywords: ["git", "log", "graph", "history"],
     context: "global",
     onSelect({ openScreen }) {
-      openScreen({ screenId: "git-graph" });
+      openScreen({ screenId: "git-graph-modern" });
     },
   });
   return () => {};

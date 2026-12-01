@@ -140,7 +140,7 @@ git clone https://github.com/imchiennb/paseo-git-graph-modern.git
 cd paseo-git-graph-modern
 npm install          # development dependencies for typechecking and tests only
 paseo plugin install "$(pwd)"
-paseo plugin ls      # git-graph should be "running"
+paseo plugin ls      # git-graph-modern should be "running"
 ```
 
 Paseo provides React, React Native, TanStack Query, Zod and the plugin SDK at runtime; the plugin has no
@@ -410,6 +410,9 @@ Paseo compiles each entry into its own bundle:
 | `git-graph.ai-context`    | The Git output an AI prompt embeds                                       |
 | `git-graph.action`        | Every write operation, as a typed, validated action                     |
 
+RPC names are scoped to the plugin id, so they keep the `git-graph` prefix while the plugin id is
+`git-graph-modern`.
+
 ### Graph layout
 
 `shared/graph.ts` assigns lanes in one pass over the commits, newest first. Each lane waits for a
@@ -505,8 +508,8 @@ npm install                 # TypeScript, React and SDK types for typechecking a
 npm run typecheck           # tsc --noEmit
 npm test                    # node --test on shared/*.test.ts
 paseo plugin install "$(pwd)"
-paseo plugin reload git-graph   # after each change
-paseo plugin logs git-graph     # server output and load errors
+paseo plugin reload git-graph-modern   # after each change
+paseo plugin logs git-graph-modern     # server output and load errors
 ```
 
 Guidelines this codebase follows:

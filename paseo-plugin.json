@@ -1,5 +1,5 @@
 {
-  "id": "git-graph",
+  "id": "git-graph-modern",
   "name": "Git Graph",
   "description": "Commit graph, branch actions, side-by-side diffs, staging and AI for Git repositories.",
   "media": [

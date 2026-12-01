@@ -78,7 +78,7 @@ export function useAi({
         title,
         prompt,
         background: true,
-        labels: { source: "git-graph" },
+        labels: { source: "git-graph-modern" },
       });
     },
     [paseo, workspaceId, cwd],

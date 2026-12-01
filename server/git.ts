@@ -630,7 +630,7 @@ export async function runAction(input: RpcInput<typeof actionRpc>) {
     return { ok: true, message: output.filter(Boolean).join("\n") };
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
-    console.error(`[git-graph] ${input.action.type} failed: ${message}`);
+    console.error(`[git-graph-modern] ${input.action.type} failed: ${message}`);
     return { ok: false, message };
   }
 }
