@@ -95,6 +95,14 @@ by mhutchie, rebuilt from scratch for Paseo's plugin runtime. It is not affiliat
   list.
 - Keyboard shortcuts on desktop.
 
+Screenshots in this README use a small demo repository ("Lumen Notes"); no real project data is shown.
+The plugin follows the active Paseo theme, and switches to a compact layout with pull-to-refresh on
+phones and narrow windows.
+
+![Commit graph in the light theme](docs/screenshots/graph-light.png)
+
+![Commit graph in the compact phone layout](docs/screenshots/compact.png)
+
 ---
 
 ## Requirements
@@ -151,9 +159,20 @@ runtime dependencies.
 The workspace tab remembers its view options (branch filter, remotes, ordering, diff mode, file tree,
 whitespace) across reloads.
 
+The full-screen sidebar screen works for every Git project on the host; the picker filters as you type
+and shows whether a workspace is the main checkout or a worktree.
+
+![Choose repository dialog listing Git projects on the host](docs/screenshots/picker.png)
+
 ---
 
 ## Using the graph
+
+The graph opens on the current branch, with one lane color per branch, merge curves, stash nodes and a
+dashed node for uncommitted changes. Branch, remote and tag labels sit next to the commit they point at,
+and day dividers group the history.
+
+![Commit graph with merge lanes, tags, a stash and uncommitted changes](docs/screenshots/graph.png)
 
 ### Header
 
@@ -171,6 +190,10 @@ whitespace) across reloads.
   through matches. The **search whole history** button turns the phrase into a server-side message
   filter.
 - **Scroll to HEAD** and **View options** (ordering, stashes, first parent, remotes, AI models).
+
+![Find bar highlighting matching commits](docs/screenshots/find.png)
+
+![View options menu with ordering, filters and AI models](docs/screenshots/view-options.png)
 
 ### Filters
 
@@ -198,6 +221,11 @@ are usually not in the result.
 
 On wide layouts the details open below the graph: the summary and file list on the left, the diff on
 the right. On phones they open in a sheet, and each file's diff opens in its own sheet.
+
+The summary shows the author, committer, dates, parents, file count and line totals; changed files can
+be listed or shown as a folder tree, and each file can be marked as viewed to track a review.
+
+![Commit details with a side-by-side diff and word-level highlights](docs/screenshots/details.png)
 
 ### Diff toolbar
 
@@ -234,12 +262,16 @@ Open **Uncommitted changes** (click its row, the "N changes" chip, or **Review**
 
 Selecting a file shows its diff against `HEAD` beside the form.
 
+![Staging area with the commit form and a file diff](docs/screenshots/changes.png)
+
 ---
 
 ## Actions reference
 
 Destructive actions show a confirmation with the exact effect. Failed Git commands show their full
-output in a dialog you can copy.
+output in a dialog you can copy. Right-click a commit (or long press it on a phone) to open its menu.
+
+![Commit menu with tag, branch, cherry-pick, merge, rebase and AI actions](docs/screenshots/menu.png)
 
 ### Commit
 
@@ -304,6 +336,10 @@ How it runs:
   structured output. Code fences, labels and quotes are stripped, and the result fills the message box
   without committing anything. You can cancel while it is writing.
 
+Answers show in the AI panel beside the graph, with the model that produced them.
+
+![AI panel showing an explanation of a commit](docs/screenshots/ai-panel.png)
+
 ### Choosing models
 
 Open **View options → AI model for explain and review…** or **AI model for commit messages…**, or use
@@ -315,6 +351,8 @@ provider on the host with its models.
 - The commit message model defaults to the explain and review model.
 - The choice is a host-scoped plugin setting, shared by every tab, repository and device connected to
   that daemon.
+
+![Model picker for explain, review and summarize](docs/screenshots/ai-models.png)
 
 ---
 
@@ -426,6 +464,7 @@ no-ops.
 .
 ├── paseo-plugin.json        # plugin id, name and supported Paseo versions
 ├── OVERVIEW.md              # listing text for the Paseo plugin registry
+├── docs/screenshots/        # images used in the usage scenarios
 ├── index.client.tsx         # client entry: panel, screen, sidebar item, Command Center items
 ├── index.server.ts          # server entry: RPC handlers and settings
 ├── client/
