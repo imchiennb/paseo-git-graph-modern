@@ -1,0 +1,9 @@
+{
+  "id": "git-graph",
+  "name": "Git Graph",
+  "description": "Commit graph, branch actions, side-by-side diffs, staging and AI for Git repositories.",
+  "media": [],
+  "requirements": {
+    "paseo": ">=0.18.2"
+  }
+}

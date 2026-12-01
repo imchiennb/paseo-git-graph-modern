@@ -1,0 +1,49 @@
+{
+  "name": "paseo-git-graph",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Git Graph for Paseo: a colored commit graph with branch, tag and stash actions, side-by-side diffs, a staging area, and AI explanations and commit messages.",
+  "keywords": [
+    "paseo",
+    "paseo-plugin",
+    "git",
+    "git-graph",
+    "commit-graph",
+    "diff"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/imchiennb/paseo-git-graph-modern.git"
+  },
+  "homepage": "https://github.com/imchiennb/paseo-git-graph-modern#readme",
+  "bugs": {
+    "url": "https://github.com/imchiennb/paseo-git-graph-modern/issues"
+  },
+  "files": [
+    "paseo-plugin.json",
+    "OVERVIEW.md",
+    "OVERVIEW.*.md",
+    "index.client.ts",
+    "index.client.tsx",
+    "index.server.ts",
+    "index.server.tsx",
+    "client/",
+    "server/",
+    "shared/",
+    "README.md"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "node --experimental-strip-types --test shared/*.test.ts"
+  },
+  "devDependencies": {
+    "@getpaseo/plugin": "0.18.2",
+    "@tanstack/react-query": "^5.90.11",
+    "@types/node": "^22.20.7",
+    "@types/react": "~19.2.0",
+    "react": "19.1.0",
+    "react-native": "0.81.5",
+    "typescript": "^5.9.3",
+    "zod": "^4.4.3"
+  }
+}
